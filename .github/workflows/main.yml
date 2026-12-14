@@ -1,0 +1,24 @@
+
+name: Java Compilation Check
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compile Java files
+        run: |
+          mkdir -p out
+          find . -name "*.java" -not -path "./.git/*" > sources.txt
+          javac -d out @sources.txt

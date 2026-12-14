@@ -1,5 +1,5 @@
-import java.util.ArrayList;
 package models;
+import java.util.ArrayList;
 
 public class Shape {
     // container of Points (e.g. ArrayList<Point>)
